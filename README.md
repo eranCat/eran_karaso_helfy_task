@@ -22,3 +22,4 @@
 
 ## Time spent
 --- backend - almost 2 hours
+--- frontend - almost 3 hours
