@@ -1,9 +1,13 @@
 import React from 'react'
 
 function TaskComponent({task}) {
+  const createdAt = new Date(task.createdAt);
+  const formattedDate = createdAt.toLocaleDateString('he-il');
   return (
-    <div>
-      {JSON.stringify(task)}
+    <div className='task_container'>
+      <div>{task.title}</div>
+      <div>priority: {task.priority}</div>
+      <div>created: {formattedDate}</div>
     </div>
   )
 }
