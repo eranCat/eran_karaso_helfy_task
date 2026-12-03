@@ -1,8 +1,48 @@
 .task_container {
     border: 3px solid black;
     border-radius: 8px;
-    width:fit-content;
+    width: fit-content;
     padding: 16px;
     background-color: burlywood;
     color: aliceblue;
+}
+
+/* carusel */
+.carusel-container {
+    margin: 0 auto;
+    padding: 20px 0;
+    max-width: 700px;
+    overflow: hidden;
+
+    &:hover .carusel-track {
+        animation-play-state: paused;
+    }
+}
+
+.carusel-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: scrolling 10s linear infinite;
+}
+
+.carusel-group {
+    display: flex;
+    flex-shrink: 0;
+    gap: 20px;
+    padding-right: 20px;
+}
+
+.carusel-item {
+    flex-shrink: 0;
+}
+
+@keyframes scrolling {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
 }

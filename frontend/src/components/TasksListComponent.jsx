@@ -16,8 +16,15 @@ function TasksListComponent() {
     }, []);
 
     return (
-        <div>
-            {tasks && tasks.map(task => <TaskComponent key={task.id} task={task} />)}
+        <div className= "carusel-container">
+            <div className="carusel-track">
+                <div className="carusel-group">
+                    {tasks.map(task => <TaskComponent key={task.id} task={task} />)}
+                </div>
+                <div className="carusel-group" aria-hidden="true">
+                    {tasks.map(task => <TaskComponent key={`duplicate-${task.id}`} task={task} />)}
+                </div>
+            </div>
         </div>
     )
 }
