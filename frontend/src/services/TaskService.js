@@ -45,8 +45,8 @@ export const TaskService = {
         }
     },
     ToggleTask: async (id) => {
-        try {
-            const res = await axios.patch(`${BASE_URL}/${id}/toggle`, { id });
+        try {           
+            const res = await axios.patch(`${BASE_URL}/${id}/toggle`);
             return res.data;
         } catch (error) {
             console.error(error);
