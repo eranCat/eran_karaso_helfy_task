@@ -3,16 +3,16 @@ class Task {
         id,
         title,
         description,
+        priority = 'medium',
         completed = false,
         createdAt = new Date(),
-        priority = 'medium',
     }) {
         this.id = id;
         this.title = title;
         this.description = description;
+        this.priority = priority;
         this.completed = completed;
         this.createdAt = createdAt;
-        this.priority = priority;
     }
 }
 
