@@ -1,21 +1,33 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { TaskService } from '../services/TaskService';
 
-function TaskForm() {
-    const [title, setTitle] = useState('');
-    const [description, setDescription] = useState('');
-    const [priority, setPriority] = useState('medium');
+function TaskForm({ task = null }) {
+    const [id, setId] = useState(task?.id || null);
+    const [title, setTitle] = useState(task?.title || '');
+    const [description, setDescription] = useState(task?.description || '');
+    const [priority, setPriority] = useState(task?.priority || 'medium');
+
+    useEffect(() => {
+        setId(task?.id ?? null);
+        setTitle(task?.title ?? '');
+        setDescription(task?.description ?? '');
+        setPriority(task?.priority ?? 'medium');
+    }, [task]);
 
     const handleSubmit = (e) => {
         e.preventDefault();
         if (title && description && priority) {
-            //send
-            TaskService.AddTask({ title, description, priority }).then(task => {
-                
-                //clear
-                setTitle(''); 
-                setDescription('');
-            }).catch(err => alert(err));
+            if (id) {
+                TaskService.UpdateTask({ id, title, description, priority }).then((v) => {
+                    alert("updated")
+                }).catch(err => alert(err));
+            } else {
+                TaskService.AddTask({ title, description, priority }).then(task => {
+                    //clear
+                    setTitle('');
+                    setDescription('');
+                }).catch(err => alert(err));
+            }
 
         }
     };

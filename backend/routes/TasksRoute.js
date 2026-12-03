@@ -6,12 +6,12 @@ let nextId = 0;
 const tasksMap = new Map();
 
 // for tests - TODO remove later
-// tasksMap.set(100, new Task({ id: 100, title: "test task 1", description: "description", priority: "medium" }));
-// tasksMap.set(101, new Task({ id: 101, title: "test task 2", description: "description", priority: "high" }));
-// tasksMap.set(102, new Task({ id: 102, title: "test task 3", description: "description", priority: "low" }));
-// tasksMap.set(103, new Task({ id: 103, title: "test task 4", description: "description", priority: "high" }));
-// tasksMap.set(104, new Task({ id: 104, title: "test task 5", description: "description", priority: "medium" }));
-// tasksMap.set(105, new Task({ id: 105, title: "test task 6", description: "description", priority: "low" }));
+tasksMap.set(100, new Task({ id: 100, title: "test task 1", description: "description", priority: "medium" }));
+tasksMap.set(101, new Task({ id: 101, title: "test task 2", description: "description", priority: "high" }));
+tasksMap.set(102, new Task({ id: 102, title: "test task 3", description: "description", priority: "low" }));
+tasksMap.set(103, new Task({ id: 103, title: "test task 4", description: "description", priority: "high" }));
+tasksMap.set(104, new Task({ id: 104, title: "test task 5", description: "description", priority: "medium" }));
+tasksMap.set(105, new Task({ id: 105, title: "test task 6", description: "description", priority: "low" }));
 
 // GET / api / tasks - Get all tasks
 router.get("/", (req, res) => {
@@ -49,7 +49,7 @@ router.put("/:id", (req, res) => {
         return res.status(404).json({ error: `task ${id} not found` });
     }
 
-    const { title, description, priority, completed } = req.body;
+    const { title, description, priority } = req.body;
     if (!title) {
         return res.status(400).json({ error: "title must not be empty" });
     }
@@ -61,15 +61,10 @@ router.put("/:id", (req, res) => {
         return res.status(400).json({ error: "priority must be one of " + priorities });
     }
 
-    if (typeof completed !== 'boolean') {
-        return res.status(400).json({ error: "completed must be a boolean" });
-    }
-
     const task = tasksMap.get(Number(id));
     task.title = title;
     task.description = description;
     task.priority = priority;
-    task.completed = completed;
 
     res.status(200).json(task);
 });
