@@ -6,7 +6,7 @@ let nextId = 0;
 const tasksMap = new Map();
 
 // for tests - TODO remove later
-// tasksMap.set(0, new Task({ id: 0, title: "test task", description: "description", priority: "medium" }));
+tasksMap.set(0, new Task({ id: 0, title: "test task", description: "description", priority: "medium" }));
 
 // GET / api / tasks - Get all tasks
 router.get("/", (req, res) => {
@@ -82,5 +82,17 @@ router.delete("/:id", (req, res) => {
 });
 
 // PATCH / api / tasks /: id / toggle - Toggle task completion status
+router.patch("/:id/toggle", (req, res) =>{
+    const { id } = req.params;
+
+    if (Number.isNaN(id) || !tasksMap.has(Number(id))) {
+        return res.status(404).json({ error: `task ${id} not found` });
+    }
+    const task = tasksMap.get(Number(id));
+    const completed = !task.completed;
+    task.completed = completed;
+
+    res.status(200).json(task);
+});
 
 module.exports = router;
