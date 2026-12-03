@@ -1,5 +1,3 @@
-Setup Instructions Template
-markdown
 # Task Manager App
 ## Backend Setup
 1. cd backend
@@ -11,27 +9,16 @@ markdown
 3. npm start (runs on port 3000)
 ## API Endpoints
 - GET /api/tasks
-- POST /api/tasks
-- PUT /api/tasks/:id
-- DELETE /api/tasks/:id
-- PATCH /api/tasks/:id/toggle
 
-## File Structure
-```
-task-manager/
-├── backend/
-│ ├── package.json
-│ ├── server.js
-│ ├── routes/
-│ └── middleware/
-├── frontend/
-│ ├── package.json
-│ ├── public/
-│ └── src/
-│ ├── components/
-│ ├── services/
-│ ├── styles/
-│ └── App.js
-├── .gitignore
-└── README.md
-```
+- POST /api/tasks -
+ when creating I assumed the user doesn't need to set the date menually, same with default status as not completed.
+
+- PUT /api/tasks/:id - updates task field by task id
+
+- DELETE /api/tasks/:id - deletes by id
+
+- PATCH /api/tasks/:id/toggle - toggles completed 
+
+
+## Time spent
+--- backend - almost 2 hours
