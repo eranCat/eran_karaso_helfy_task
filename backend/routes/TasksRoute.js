@@ -6,12 +6,12 @@ let nextId = 0;
 const tasksMap = new Map();
 
 // for tests - TODO remove later
-tasksMap.set(100, new Task({ id: 100, title: "test task 1", description: "description", priority: "medium" }));
-tasksMap.set(101, new Task({ id: 101, title: "test task 2", description: "description", priority: "high" }));
-tasksMap.set(102, new Task({ id: 102, title: "test task 3", description: "description", priority: "low" }));
-tasksMap.set(103, new Task({ id: 103, title: "test task 4", description: "description", priority: "high" }));
-tasksMap.set(104, new Task({ id: 104, title: "test task 5", description: "description", priority: "medium" }));
-tasksMap.set(105, new Task({ id: 105, title: "test task 6", description: "description", priority: "low" }));
+// tasksMap.set(100, new Task({ id: 100, title: "test task 1", description: "description", priority: "medium" }));
+// tasksMap.set(101, new Task({ id: 101, title: "test task 2", description: "description", priority: "high" }));
+// tasksMap.set(102, new Task({ id: 102, title: "test task 3", description: "description", priority: "low" }));
+// tasksMap.set(103, new Task({ id: 103, title: "test task 4", description: "description", priority: "high" }));
+// tasksMap.set(104, new Task({ id: 104, title: "test task 5", description: "description", priority: "medium" }));
+// tasksMap.set(105, new Task({ id: 105, title: "test task 6", description: "description", priority: "low" }));
 
 // GET / api / tasks - Get all tasks
 router.get("/", (req, res) => {
@@ -36,7 +36,7 @@ router.post('/', (req, res) => {
     const task = new Task({ id: ++nextId, title, description, priority });
     console.log(task);
 
-    tasksMap.push(task);
+    tasksMap.set(++nextId,task);
 
     res.status(201).json(task);
 });
