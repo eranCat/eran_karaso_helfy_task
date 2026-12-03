@@ -66,10 +66,21 @@ router.put("/:id", (req, res) => {
     task.priority = priority;
     task.completed = completed;
 
-    res.json(task);
-})
+    res.status(200).json(task);
+});
 
 // DELETE / api / tasks /: id - Delete a task
+router.delete("/:id", (req, res) => {
+    const { id } = req.params;
+
+    if (Number.isNaN(id) || !tasksMap.has(Number(id))) {
+        return res.status(404).json({ error: `task ${id} not found` });
+    }
+
+    tasksMap.delete(Number(id));
+    res.status(204).json("Deleted successfully");
+});
+
 // PATCH / api / tasks /: id / toggle - Toggle task completion status
 
 module.exports = router;
