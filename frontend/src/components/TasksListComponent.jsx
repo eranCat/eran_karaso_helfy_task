@@ -1,0 +1,25 @@
+import React, { useEffect, useState } from 'react'
+import { TaskService } from '../services/TaskService';
+import TaskComponent from './TaskComponent';
+
+function TasksListComponent() {
+
+    const [tasks, setTasks] = useState([]);
+
+    useEffect(() => {
+        TaskService.GetAllTasks().then((res) => {
+            const responseTasks = res;
+            setTasks(responseTasks);
+        }).catch(err => {
+            console.error(err);
+        });
+    }, []);
+
+    return (
+        <div>
+            {tasks && tasks.map(task => <TaskComponent key={task.id} task={task} />)}
+        </div>
+    )
+}
+
+export default TasksListComponent

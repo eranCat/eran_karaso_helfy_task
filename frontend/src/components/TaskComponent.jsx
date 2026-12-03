@@ -1,9 +1,9 @@
 import React from 'react'
 
-function TaskComponent() {
+function TaskComponent({task}) {
   return (
     <div>
-      Task
+      {JSON.stringify(task)}
     </div>
   )
 }

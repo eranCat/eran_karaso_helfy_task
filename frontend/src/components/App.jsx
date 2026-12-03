@@ -1,12 +1,10 @@
 import '../styles/App.css'
-import TaskComponent from './TaskComponent.jsx'
+import TasksListComponent from './TasksListComponent.jsx'
 
 function App() {
 
   return (
-    <>
-      <TaskComponent></TaskComponent>
-    </>
+      <TasksListComponent/>
   )
 }
 
